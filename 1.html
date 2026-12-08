@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8">
+        <title>Registartion Form</title>
+
+    </head>
+    <body>
+        <h1>Registration Form</h1>
+        <form id="registartionForm">
+            <div>
+                <label>Username:</label>
+                <input type="text" name="username" required>
+                <span class="error" id="usernameError"></span>
+            </div>
+            <div>
+                <label>Email: </label>
+                <input type="email" name="email" required>
+                <span class="error" id="emailError"></span>
+            </div>
+            <div>
+                <label>Mobile Number</label>
+                <input type="text" name="mobile" required>
+                <span class="error" id="mobileError"></span>
+            </div>
+            <div>
+                <label>Password:</label>
+                <input type="password" name="password" required>
+                <span class="error" id="passwordError"></span>
+            </div>
+            <div>
+                <label>Confirm Password:</label>
+                <input type="password" name="confirmPassword" required>
+                <span class="error" id="confirmPasswordError"></span>
+            </div>
+            <div>
+                <label> Branch: </label>
+                <select id="branch">
+                    <option value="">Select Branch</option>
+                    <option value="CSE">CSE</option>
+                    <option value="ECE">ECE</option>
+                </select>
+                <span class="error" id="branchError"></span>
+            </div>
+            <div>
+                <label> Profile Picture: </label>
+                <input type="file" name="profilePicture" accept="image/*" required>
+                <span class="error" id="profilePictureError"></span>
+            </div>
+            <div>
+                <button type="submit">Register</button>
+                <button type="reset"> Reset</button>
+
+            </div>
+
+        </form>
+        <!--- container where the dom card will be inserted-->
+        <div id="cardContainer"></div>
+
+        <script>
+            // first we will get the reg form and card container
+            const form = document.getElementById('registartionForm');
+            const output = document.getElementById('cardContainer');
+
+            form.addEventListener("submit", function(e){
+                e.preventDefault();
+
+                // first we will cleaer the prevoius inouts and everything
+                document.querySelectorAll(".err").forEach(el=> el.textContent="");
+                output.innerHTML="";
+
+                // now let valid
+                let valid =true;
+
+                // get all the datas
+                const user= document.getElementById("username").value.trim();
+                const email = document.getElementById("email").value.trim();
+                const mobile = document.getElementById("mobile").value.trim();
+                const pass= document.getElementById("password").value
+                const cpass= document.getElementById("confirmPassword").value
+                const branch=document.getElementById("branch").value
+                const pic=document.getElementById("pic").files[0];
+
+                // Validations
+            if (username.length < 6) {
+            document.getElementById("userErr").textContent = "Min 6 characters required";
+            valid = false;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            document.getElementById("emailError").textContent = "Invalid email format";
+            valid = false;
+            }
+            if (!/^\d{10}$/.test(mobile)) {
+            document.getElementById("mobileError").textContent = "Must be exactly 10 digits";
+            valid = false;
+            }
+            if (!/^(?=.*[A-Za-z])(?=.*\d).+$/.test(pass)) {
+            document.getElementById("passError").textContent = "Must include letters & numbers";
+            valid = false;
+            }
+            if (cpass !== pass || cpass === "") {
+            document.getElementById("cpassErr").textContent = "Passwords do not match";
+            valid = false;
+            }
+            if (branch === "") {
+            document.getElementById("branchErr").textContent = "Select a branch";
+            valid = false;
+            }
+            if (!pic) {
+            document.getElementById("picErr").textContent = "Upload a picture";
+            valid = false;
+            }
+
+        if (valid){
+            // now we will create the crd element and image element 
+            const card = document.createElement("div");
+            card.className="card";
+
+            const img = document.createElement("img");
+            img.src=URL.createObjectURL(pic);
+
+            const title = document.createElement("h3");
+            title.textContent="Registtation sucessfull";
+
+            const details = document.createElement("p")
+            details.innerHTML = `
+            <strong>Username:</strong> ${user}<br>
+            <strong>Email:</strong> ${email}<br>
+            <strong>Mobile:</strong> ${mobile}<br>
+            <strong>Branch:</strong> ${branch}
+            `;
+
+            card.append(img,title, details);
+            output.appendChild(card);
+
+
+
+
+        }
+
+
+
+
+        
+    
+    })
+
+        </script>
+
+    </body>
+    
+</html>

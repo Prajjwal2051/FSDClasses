@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+    <meta charset="utf-8">
+    <title>Exp3</title>
+    <body>
+        <!-- button with a sucess message-->
+        <div class = "box">
+            <button id="btn">ClickeMe</button>
+            <p id="msg"></p>
+        </div>
+
+        <!-- Live text mirroring-->
+         <div class="box">
+            <input type="text" id="textInput" placeholder="Type your text here...">
+            <p id="liveText">Live preview wil come here</p>
+         </div>
+
+         <!-- Password strength-->
+        <div class="box">
+            <input type="password" id="passwordInput" placeholder="Enter password">
+            <p id="passwordStrength"></p>
+        </div>
+
+        <script>
+            // first we will alert on clicking anywhere in the body
+            document.body.addEventListener("click", ()=>{
+                alert("body clicked");
+            });
+
+            //2 button click handler
+            document.getElementById("btn").addEventListener("click", ()=>{
+                this.textContent="clicked";
+                document.getElementById("msg").textContent="action completed sucessfully";
+
+            })
+            // 3 now updating the live text handler
+            document.getElementById("textInput").addEventListener("input", ()=>{
+                document.getElementById("liveText").textContent = this.value || "live preview appears here...."
+            })
+
+            // 4 password strength handler
+            document.getElementById("passwordInput").addEventListener("input",()=>{
+                const len= this.value.length;
+                const out = document.getElementById("strength");
+
+                if(len==0) out.textContent="";
+                else if( len<6){
+                    out.textContent="Strenght weak";
+
+                }
+                else if (len)
+            })
+
+
+
+
+        </script>
+
+    </body>
+</html>
