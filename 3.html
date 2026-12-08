@@ -1,60 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
-    <meta charset="utf-8">
-    <title>Exp3</title>
-    <body>
-        <!-- button with a sucess message-->
-        <div class = "box">
-            <button id="btn">ClickeMe</button>
-            <p id="msg"></p>
-        </div>
+<head>
+  <meta charset="UTF-8">
+  <title>JS Event Handling</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; min-height: 100vh; }
+    .box { margin-bottom: 15px; }
+    input, button { padding: 6px 10px; }
+    #msg { color: green; font-weight: bold; }
+  </style>
+</head>
+<body>
 
-        <!-- Live text mirroring-->
-         <div class="box">
-            <input type="text" id="textInput" placeholder="Type your text here...">
-            <p id="liveText">Live preview wil come here</p>
-         </div>
+  <!-- 2. Button + Success Message -->
+  <div class="box">
+    <button id="btn">Click Me</button>
+    <p id="msg"></p>
+  </div>
 
-         <!-- Password strength-->
-        <div class="box">
-            <input type="password" id="passwordInput" placeholder="Enter password">
-            <p id="passwordStrength"></p>
-        </div>
+  <!-- 3. Live Text Mirroring -->
+  <div class="box">
+    <input type="text" id="txtInput" placeholder="Type something...">
+    <p id="liveText">Live preview appears here...</p>
+  </div>
 
-        <script>
-            // first we will alert on clicking anywhere in the body
-            document.body.addEventListener("click", ()=>{
-                alert("body clicked");
-            });
+  <!-- 4. Password Strength -->
+  <div class="box">
+    <input type="password" id="pwdInput" placeholder="Enter password...">
+    <p id="strength"></p>
+  </div>
 
-            //2 button click handler
-            document.getElementById("btn").addEventListener("click", ()=>{
-                this.textContent="clicked";
-                document.getElementById("msg").textContent="action completed sucessfully";
+  <script>
+    // 1. Alert on clicking anywhere on the body
+    document.body.addEventListener("click", () => {
+      alert("Body clicked!");
+    });
 
-            })
-            // 3 now updating the live text handler
-            document.getElementById("textInput").addEventListener("input", ()=>{
-                document.getElementById("liveText").textContent = this.value || "live preview appears here...."
-            })
+    // Prevent clicks inside inputs/buttons from triggering the body alert
+    document.querySelectorAll("button, input").forEach(el => {
+      el.addEventListener("click", e => e.stopPropagation());
+    });
 
-            // 4 password strength handler
-            document.getElementById("passwordInput").addEventListener("input",()=>{
-                const len= this.value.length;
-                const out = document.getElementById("strength");
+    // 2. Button click handler
+    document.getElementById("btn").addEventListener("click", function () {
+      this.textContent = "Clicked!";
+      document.getElementById("msg").textContent = "Action completed successfully!";
+    });
 
-                if(len==0) out.textContent="";
-                else if( len<6){
-                    out.textContent="Strenght weak";
+    // 3. Live text input handler
+    document.getElementById("txtInput").addEventListener("input", function () {
+      document.getElementById("liveText").textContent = this.value || "Live preview appears here...";
+    });
 
-                }
-                else if (len)
-            })
+    // 4. Password strength handler
+    document.getElementById("pwdInput").addEventListener("input", function () {
+      const len = this.value.length;
+      const out = document.getElementById("strength");
 
+      if (len === 0) out.textContent = "";
+      else if (len < 6) { out.textContent = "Strength: Weak"; out.style.color = "red"; }
+      else if (len < 10) { out.textContent = "Strength: Medium"; out.style.color = "orange"; }
+      else { out.textContent = "Strength: Strong"; out.style.color = "green"; }
+    });
+  </script>
 
-
-
-        </script>
-
-    </body>
+</body>
 </html>

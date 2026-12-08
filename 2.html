@@ -1,74 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title> exp2 </title>
-        <style>
-            body{
-                font-family: Arial, Helvetica, sans-serif;
-                padding: 20px;
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Manipulation</title>
+  <style>
+    body { 
+        font-family: Arial, sans-serif; 
+        padding: 20px; }
+    #box { 
+        padding: 15px; 
+        border: 1px solid #ccc; 
+        margin-bottom: 15px; }
+    button { 
+        padding: 8px 12px; 
+        margin: 5px 5px 15px 0; 
+        cursor: pointer; }
+  </style>
+</head>
+<body>
 
+  <div id="box">
+    <h3 class="highlight">Original Heading (Class: highlight)</h3>
+    <p class="highlight">First paragraph (also has class: highlight).</p>
+    <p>Second paragraph on the page.</p>
+  </div>
 
-            }
-            #box{
-                border: 1px solid #ccc;
-                padding: 20px;
-                margin-bottom: 20px;
+ 
+  <ul>
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+  </ul>
 
-            }
-            button{
-                padding: 10px 20px;
-                background-color: #4CAF50;
-                color: white;
-                border: none;
-                cursor: pointer;
-            }
-        </style>
-    </head>
-    <body>
-        <!--- target the element by id and e by class -->
-        <div id="box">
-            <h3 class="highlight">Original Heading (Class: highligh)</h3>
-            <p class="highlight">First paragraph ( also has class: highlight)</p>
-            <p class="highlight"> Second paragraph on the page.</p>
-        </div>
+  
+  <button id="runBtn">Run All DOM Changes</button>
+  <button>Button 2</button>
+  <button>Button 3</button>
 
-        <ul>
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
-        </ul>
+  <script>
+    
+    const buttons = document.querySelectorAll("button");
+    buttons.forEach(btn => {
+      btn.addEventListener("click", function () {
+        this.textContent = "Clicked!";
+      });
+    });
 
-        <!--- target the c buttons and the other dom changes-->
-        <button id="runButton">Run all changes</button>
-        <button>Button 2</button>
-        <button>Button 3</button>
+    // Trigger tasks (a), (b), (d), and (e) when the first button is clicked
+    document.getElementById("runBtn").addEventListener("click", function () {
+      
+      // (a) Change background color of an element by its ID
+      document.getElementById("box").style.backgroundColor = "#fff3cd";
 
-        <script>
-            // here we will change the things 
-            document.getElementById("runButton").addEventListener("click",function(){
-                // change the colour of the bakcgroun d or the element by its id
-                document.getElementById("box").style.backgroundColor="green";
+      // (b) Change text color of all list items (<li>) to blue
+      document.querySelectorAll("li").forEach(item => {
+        item.style.color = "blue";
+      });
 
-                // now hnage the elemnt using the query selector
-                document.querySelectorAll("li").forEach(item=>{
-                    item.style.color="blue";
+      // (d) Increase font size of all paragraphs (<p>)
+      document.querySelectorAll("p").forEach(p => {
+        p.style.fontSize = "22px";
+      });
 
-                })
+      // (e) Select the FIRST element with a specific class and change its text
+      document.querySelector(".highlight").textContent = "Text Changed via querySelector!";
+    });
+  </script>
 
-                // now we will inc hte font sixe
-                document.querySelectorAll("p").forEach(p=>{
-                    p.style.fontSize="30px";
-
-                })
-                // select the first elemnt with it s specific class and change it stext
-
-                document.querySelector(".highlight").textContent="this is the changed text"
-            })
-        </script>
-
-
-
-    </body>
-
+</body>
 </html>
