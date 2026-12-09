@@ -9,7 +9,7 @@ class ErrorBoundary extends Component{
             errorMessage:""
         }
     }
-
+ 
     // now we will make a getDerievedStateFromError to set the error
     static getDerievedStateFromError(error){
         return{
@@ -61,7 +61,7 @@ class ErrorBoundary extends Component{
     )
 
     // now for the 3rd one array range testing
-    function ArrayTes(){
+    function ArrayTest(){
         const [index,setIndex]=useState(1);
         const items=["meow","bhaw-bhaw","roar"]
 

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HTML Event Handlers</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .box { width: 200px; padding: 15px; background: #eee; margin: 10px 0; text-align: center; }
+    input, button { padding: 6px 10px; margin: 5px 0; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. onclick -->
+  <button onclick="handleClick()">Click Me</button>
+
+  <!-- 2. onmouseover -->
+  <div class="box" onmouseover="handleHover(this)">Hover Over Me</div>
+
+  <!-- 3. onfocus & 4. onkeyup -->
+  <input type="text" placeholder="Focus & type here..." onfocus="handleFocus(this)" onkeyup="handleKeyUp(this)">
+
+  <p id="status">Event status will appear here...</p>
+
+  <script>
+    const status = document.getElementById("status");
+
+    // 1. onclick handler
+    function handleClick() {
+      status.textContent = "onclick: Button was clicked!";
+    }
+
+    // 2. onmouseover handler
+    function handleHover(el) {
+      el.style.backgroundColor = "#ffd966";
+      status.textContent = "onmouseover: Mouse hovered over the box!";
+    }
+
+    // 3. onfocus handler
+    function handleFocus(el) {
+      el.style.backgroundColor = "#e8f0fe";
+      status.textContent = "onfocus: Input box is focused!";
+    }
+
+    // 4. onkeyup handler
+    function handleKeyUp(el) {
+      status.textContent = "onkeyup: Typed -> " + el.value;
+    }
+  </script>
+
+</body>
+</html>
