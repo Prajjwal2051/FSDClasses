@@ -16,7 +16,7 @@
     </div>
     <div class="row">
       <label>Email:</label>
-      <input type="email" id="email">
+      <input type="email" id="email" required>
       <span class="err" id="emailErr"></span>
     </div>
     <div class="row">
@@ -55,7 +55,6 @@
     </div>
   </form>
 
-  <!-- Container where the DOM card will be inserted -->
   <div id="output"></div>
 </div>
 
@@ -66,57 +65,70 @@
   form.addEventListener("submit", function(e) {
     e.preventDefault();
     
-    // Clear previous errors & output
     document.querySelectorAll(".err").forEach(el => el.textContent = "");
     output.innerHTML = "";
     let valid = true;
 
-    // Get values
     const user = document.getElementById("user").value.trim();
-    const email = document.getElementById("email").value.trim();
+    const emailInput = document.getElementById("email");
     const mobile = document.getElementById("mobile").value.trim();
     const pass = document.getElementById("pass").value;
     const cpass = document.getElementById("cpass").value;
     const branch = document.getElementById("branch").value;
     const pic = document.getElementById("pic").files[0];
 
-    // Validations
+    // 1. Username: at least 6 characters
     if (user.length < 6) {
       document.getElementById("userErr").textContent = "Min 6 characters required";
       valid = false;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+
+    // 2. Email: uses built-in type="email" + required validation
+    if (!emailInput.checkValidity()) {
       document.getElementById("emailErr").textContent = "Invalid email format";
       valid = false;
     }
-    if (!/^\d{10}$/.test(mobile)) {
+
+    // 3. Mobile: 10 digits without regex
+    if (mobile.length !== 10 || !Number(mobile)) {
       document.getElementById("mobileErr").textContent = "Must be exactly 10 digits";
       valid = false;
     }
-    if (!/^(?=.*[A-Za-z])(?=.*\d).+$/.test(pass)) {
+
+    // 4. Password: must contain at least one number and one non-number
+    const hasNum = [...pass].some(ch => !isNaN(ch) && ch !== " ");
+    const hasChar = [...pass].some(ch => isNaN(ch));
+    if (!hasNum || !hasChar) {
       document.getElementById("passErr").textContent = "Must include letters & numbers";
       valid = false;
     }
+
+    // 5. Confirm Password
     if (cpass !== pass || cpass === "") {
       document.getElementById("cpassErr").textContent = "Passwords do not match";
       valid = false;
     }
+
+    // 6. Branch
     if (branch === "") {
       document.getElementById("branchErr").textContent = "Select a branch";
       valid = false;
     }
+
+    // 7. Profile Picture
     if (!pic) {
       document.getElementById("picErr").textContent = "Upload a picture";
       valid = false;
     }
 
-    // Create Card using DOM elements if valid
+    // Display card using DOM elements
     if (valid) {
       const card = document.createElement("div");
       card.className = "card";
 
       const img = document.createElement("img");
       img.src = URL.createObjectURL(pic);
+      img.width = 80;
 
       const title = document.createElement("h3");
       title.textContent = "Registration Successful";
@@ -124,7 +136,7 @@
       const details = document.createElement("p");
       details.innerHTML = `
         <strong>Username:</strong> ${user}<br>
-        <strong>Email:</strong> ${email}<br>
+        <strong>Email:</strong> ${emailInput.value.trim()}<br>
         <strong>Mobile:</strong> ${mobile}<br>
         <strong>Branch:</strong> ${branch}
       `;
@@ -134,7 +146,6 @@
     }
   });
 
-  // Clear errors and card on reset
   document.getElementById("resetBtn").addEventListener("click", () => {
     document.querySelectorAll(".err").forEach(el => el.textContent = "");
     output.innerHTML = "";
