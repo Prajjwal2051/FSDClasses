@@ -1,7 +1,7 @@
 const {MongoClient}= require("mongodb")
 const fs = require("fs")
 
-const url = ""
+const url = "mongodb://127.0.0.1:27017"
 const client = new MongoClient(url);
 
 async function run() {
